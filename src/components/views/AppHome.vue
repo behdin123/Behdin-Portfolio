@@ -102,6 +102,53 @@
       </div>
     </section>
 
+    <!-- MOTION & 3D -->
+    <section class="featured motion3d">
+      <header class="section-head" v-reveal>
+        <span class="kicker">{{ ui.motionKicker }}</span>
+        <h2>{{ ui.motionTitle }}</h2>
+        <p class="motion-lead">{{ ui.motionLead }}</p>
+      </header>
+
+      <div class="featured-grid">
+        <router-link
+          v-for="(c, i) in motionCases"
+          :key="c.slug"
+          :to="'/projekter/' + c.slug"
+          class="case-card"
+          v-reveal="{ delay: i * 100 }"
+        >
+          <div class="case-media">
+            <video
+              v-if="c.heroVideo"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              :poster="c.heroVideo.poster"
+              :aria-label="pick(c.title)"
+            >
+              <source v-for="s in c.heroVideo.sources" :key="s.src" :src="s.src" :type="s.type" />
+            </video>
+            <img v-else :src="c.image" :alt="pick(c.title)" loading="lazy" />
+          </div>
+          <div class="case-body">
+            <div class="case-tags">
+              <span v-for="cat in c.categories" :key="cat">{{ pick(categoryLabels[cat]) }}</span>
+            </div>
+            <h3>{{ pick(c.title) }}</h3>
+            <p>{{ pick(c.line) }}</p>
+            <span class="case-more">{{ ui.seeCase }} <span class="arrow">→</span></span>
+          </div>
+        </router-link>
+      </div>
+
+      <div class="featured-all" v-reveal>
+        <router-link class="btn btn-ghost" to="/projekter?filter=motion">{{ ui.motionAll }}</router-link>
+      </div>
+    </section>
+
     <!-- TO SPOR -->
     <section class="tracks">
       <header class="section-head" v-reveal>
@@ -164,13 +211,14 @@
 
 <script setup>
 import { computed, defineProps } from 'vue';
-import { cases, categoryLabels } from '@/data/cases';
+import { cases, categoryLabels, getCase } from '@/data/cases';
 import { lang, pick } from '@/js/lang';
 import { vReveal } from '@/js/reveal';
 
 defineProps({ dark: {} });
 
 const featuredCases = cases.filter((c) => c.featured);
+const motionCases = ['langli-3d-reel', 'aarstidstrae-threejs'].map(getCase).filter(Boolean);
 
 // Sorteret langs spektret: content creation → full stack
 const toolStrip = [
@@ -236,6 +284,10 @@ const uiStrings = {
   stat2: { dk: 'bookinger via Meta Ads', en: 'bookings via Meta Ads', de: 'Buchungen über Meta Ads' },
   stat3: { dk: 'sprog på dette site', en: 'languages on this site', de: 'Sprachen auf dieser Website' },
   featuredKicker: { dk: 'Udvalgte cases', en: 'Selected cases', de: 'Ausgewählte Cases' },
+  motionKicker: { dk: 'Motion & 3D', en: 'Motion & 3D', de: 'Motion & 3D' },
+  motionTitle: { dk: 'Bevægelse bygget i kode', en: 'Motion built in code', de: 'Bewegung, in Code gebaut' },
+  motionLead: { dk: 'En træningsreel og et interaktivt træ, begge lavet med Three.js og Claude.', en: 'A training reel and an interactive tree, both made with Three.js and Claude.', de: 'Ein Trainings-Reel und ein interaktiver Baum, beide mit Three.js und Claude gemacht.' },
+  motionAll: { dk: 'Se alt inden for motion & 3D', en: 'See all motion & 3D work', de: 'Alle Motion- & 3D-Arbeiten' },
   featuredTitle: { dk: 'Arbejde der har skabt resultater', en: 'Work that created results', de: 'Arbeit mit Ergebnissen' },
   seeCase: { dk: 'Se casen', en: 'View case', de: 'Case ansehen' },
   allProjects: { dk: 'Alle projekter', en: 'All projects', de: 'Alle Projekte' },
@@ -730,7 +782,7 @@ const ui = computed(() => {
   aspect-ratio: 16 / 10;
   overflow: hidden;
 
-  img {
+  img, video {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -808,6 +860,9 @@ const ui = computed(() => {
 
   .arrow { display: inline-block; transition: transform 0.25s ease; }
 }
+
+.motion3d .case-media video { object-position: center 42%; background: #0b0f1a; }
+.motion-lead { max-width: 620px; margin: 0.8rem 0 0; opacity: 0.8; }
 
 .featured-all {
   max-width: 1200px;

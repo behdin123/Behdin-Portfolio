@@ -12,15 +12,30 @@
 
       <dl class="meta" v-reveal="{ delay: 240 }">
         <div><dt>{{ ui.role }}</dt><dd>{{ pick(c.role) }}</dd></div>
-        <div><dt>{{ ui.client }}</dt><dd>{{ clientLabel }}</dd></div>
+        <div><dt>{{ c.clientHeading ? pick(c.clientHeading) : ui.client }}</dt><dd>{{ clientLabel }}</dd></div>
         <div><dt>{{ ui.year }}</dt><dd>{{ c.year }}</dd></div>
         <div><dt>{{ ui.tools }}</dt><dd>{{ c.tools.join(' · ') }}</dd></div>
       </dl>
     </header>
 
-    <div class="case-hero-media" v-reveal>
+    <div class="case-hero-media" :class="{ 'is-vertical': c.heroVideo && c.heroVideo.vertical }" v-reveal>
+      <figure v-if="c.heroVideo && c.heroVideo.vertical" class="reel-frame">
+        <video
+          class="reel-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          :poster="c.heroVideo.poster"
+        >
+          <source v-for="s in c.heroVideo.sources" :key="s.src" :src="s.src" :type="s.type" />
+        </video>
+        <figcaption v-if="c.heroVideo.caption">{{ pick(c.heroVideo.caption) }}</figcaption>
+      </figure>
       <video
-        v-if="c.heroVideo"
+        v-else-if="c.heroVideo"
         class="case-hero-video"
         autoplay
         muted
@@ -31,6 +46,32 @@
       >
         <source v-for="s in c.heroVideo.sources" :key="s.src" :src="s.src" :type="s.type" />
       </video>
+      <div v-else-if="c.heroDemo === 'facemap'" class="hero-demo">
+        <FaceMapDemo />
+      </div>
+      <div v-else-if="c.liveDemo" class="live-demo">
+        <div class="live-demo-stage" :ref="setDemoStage">
+          <iframe
+            v-if="demoStarted"
+            :src="c.liveDemo.src + '?embed'"
+            :title="pick(c.liveDemo.label)"
+            allow="fullscreen"
+          ></iframe>
+          <Transition name="hero-fade">
+            <div v-if="!demoReady" class="live-demo-cover">
+              <img :src="c.image" alt="" aria-hidden="true" />
+              <div class="live-demo-loader" role="status">
+                <span class="spinner" aria-hidden="true"></span>
+                <span>{{ ui.loadingDemo }}</span>
+              </div>
+            </div>
+          </Transition>
+        </div>
+        <div class="live-demo-bar">
+          <span>{{ pick(c.liveDemo.hint) }}</span>
+          <a :href="c.liveDemo.src" target="_blank" rel="noopener" class="btn btn-ghost">{{ ui.openDemo }} ↗</a>
+        </div>
+      </div>
       <div v-else-if="c.heroImages" class="hero-rotator" :class="'fit-' + (c.heroImages.fit || 'cover')">
         <Transition name="hero-fade">
           <img :key="heroIdx" :src="c.heroImages.images[heroIdx]" :alt="pick(c.title)" decoding="async" />
@@ -61,7 +102,7 @@
         <p v-for="(p, i) in pick(c.process)" :key="i">{{ p }}</p>
       </section>
 
-      <div v-if="c.gallery" class="case-gallery">
+      <div v-if="c.gallery" class="case-gallery" :class="{ vertical: c.galleryVertical }">
         <img v-for="(img, i) in c.gallery" :key="i" :src="img" :alt="pick(c.title) + ' – ' + (i + 1)" loading="lazy" decoding="async" v-reveal="{ delay: (i % 2) * 100 }" />
       </div>
 
@@ -101,12 +142,29 @@
         </div>
       </section>
 
+      <section v-if="c.demo" class="case-demo" v-reveal>
+        <h2>{{ pick(c.demo.title) }}</h2>
+        <p>{{ pick(c.demo.text) }}</p>
+        <FaceMapDemo v-if="c.demo.type === 'facemap'" />
+        <a v-if="c.demo.liveUrl" :href="c.demo.liveUrl" target="_blank" rel="noopener" class="btn btn-ghost demo-live">{{ pick(c.demo.liveLabel) }} ↗</a>
+      </section>
+
       <section v-if="c.logos" class="case-logos" v-reveal>
         <h2>{{ pick(c.logos.title) }}</h2>
         <div class="logo-row">
           <div v-for="(l, i) in c.logos.items" :key="i" class="logo-chip">
             <img :src="l.src" :alt="l.label" loading="lazy" decoding="async" />
             <span>{{ l.label }}</span>
+          </div>
+        </div>
+      </section>
+
+      <section v-if="c.showcase" class="case-showcase" v-reveal>
+        <h2>{{ pick(c.showcase.title) }}</h2>
+        <div class="showcase-grid">
+          <div v-for="(it, i) in c.showcase.items" :key="i" class="showcase-card">
+            <h3>{{ pick(it.title) }}</h3>
+            <p>{{ pick(it.text) }}</p>
           </div>
         </div>
       </section>
@@ -187,6 +245,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { cases, getCase } from '@/data/cases';
 import { lang, pick } from '@/js/lang';
 import { vReveal, animateCount } from '@/js/reveal';
+import FaceMapDemo from '@/components/demos/FaceMapDemo.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -251,6 +310,43 @@ function stepCatalog(dir) {
   catIdx.value = (catIdx.value + dir + n) % n;
 }
 
+// Live demo (iframe): indlæses først, når den er i syne, og dækkes af en loader, indtil scenen melder klar.
+const demoStarted = ref(false);
+const demoReady = ref(false);
+let demoIo = null;
+let demoFallback = null;
+function setDemoStage(el) {
+  if (!el || demoIo || demoStarted.value) return;
+  demoIo = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) {
+      demoStarted.value = true;
+      demoIo.disconnect();
+      // Sikkerhedsnet, hvis beskeden aldrig kommer
+      demoFallback = setTimeout(() => { demoReady.value = true; }, 25000);
+    }
+  }, { rootMargin: '200px' });
+  demoIo.observe(el);
+}
+function resetDemo() {
+  if (demoIo) demoIo.disconnect();
+  demoIo = null;
+  clearTimeout(demoFallback);
+  demoStarted.value = false;
+  demoReady.value = false;
+}
+function onDemoMessage(e) {
+  if (e.origin === window.location.origin && e.data && e.data.type === 'seasons-ready') {
+    demoReady.value = true;
+    clearTimeout(demoFallback);
+  }
+}
+onMounted(() => window.addEventListener('message', onDemoMessage));
+onBeforeUnmount(() => {
+  window.removeEventListener('message', onDemoMessage);
+  if (demoIo) demoIo.disconnect();
+  clearTimeout(demoFallback);
+});
+
 watch(
   c,
   (val) => {
@@ -258,6 +354,7 @@ watch(
     slideIndex.value = 0;
     catIdx.value = 0;
     startHeroRotation();
+    resetDemo();
   },
   { immediate: true }
 );
@@ -297,6 +394,8 @@ const uiStrings = {
   result: { dk: 'Resultatet', en: 'The result', de: 'Das Ergebnis' },
   prev: { dk: 'Forrige case', en: 'Previous case', de: 'Vorheriger Case' },
   next: { dk: 'Næste case', en: 'Next case', de: 'Nächster Case' },
+  openDemo: { dk: 'Åbn i fuld skærm', en: 'Open full screen', de: 'Im Vollbild öffnen' },
+  loadingDemo: { dk: 'Bygger 3D-scenen …', en: 'Building the 3D scene …', de: '3D-Szene wird aufgebaut …' },
 };
 
 const ui = computed(() => {
@@ -871,6 +970,135 @@ const ui = computed(() => {
   .slide-fade-leave-active { transition: none; }
 }
 
+/* Live demo i iframe (fx Three.js-årstidstræet) */
+.live-demo-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 680px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0a0f0b;
+  box-shadow: 0 24px 60px rgba(0, 0, 30, 0.2);
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+}
+.live-demo-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(6px) brightness(0.55);
+    transform: scale(1.05);
+  }
+}
+.live-demo-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  .spinner {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top-color: #ffb7d0;
+    border-right-color: #a6e56e;
+    animation: demo-spin 1s linear infinite;
+  }
+}
+@keyframes demo-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .live-demo-loader .spinner { animation-duration: 3s; } }
+@media (max-width: 700px) { .live-demo-stage { aspect-ratio: 4 / 5; } }
+.live-demo-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  span { opacity: 0.75; }
+}
+
+.hero-demo {
+  padding: 1.6rem;
+  border-radius: 22px;
+  background: rgba(127, 127, 160, 0.06);
+  border: 1px solid rgba(127, 127, 160, 0.2);
+}
+
+.case-demo {
+  margin: 0 0 2.8rem;
+  > p { margin-bottom: 1.4rem; }
+  .demo-live { margin-top: 1.4rem; display: inline-block; }
+}
+
+/* Lodret reel (9:16) med lyd og kontroller */
+.case-hero-media.is-vertical { display: flex; justify-content: center; }
+.reel-frame {
+  margin: 0;
+  width: min(360px, 86vw);
+  text-align: center;
+
+  .reel-video {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 28px;
+    background: #0b0f1a;
+    display: block;
+    box-shadow: 0 24px 60px rgba(0, 0, 30, 0.28);
+  }
+
+  figcaption {
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+}
+
+.case-gallery.vertical {
+  grid-template-columns: repeat(3, 1fr);
+  img { aspect-ratio: 9 / 16; }
+}
+
+.case-showcase {
+  margin: 0 0 2.8rem;
+}
+.showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.showcase-card {
+  padding: 1.3rem 1.4rem;
+  border-radius: 16px;
+  border: 1px solid rgba(127, 127, 160, 0.25);
+  background: rgba(127, 127, 160, 0.06);
+
+  h3 { margin: 0 0 0.4rem; font-size: 1.05rem; }
+  p { margin: 0; font-size: 0.95rem; }
+}
+
 .result-block {
   padding: 1.8rem 2rem;
   border-radius: 18px;
@@ -986,6 +1214,8 @@ const ui = computed(() => {
 @media (max-width: 800px) {
   .meta { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
   .case-gallery { grid-template-columns: 1fr; }
+  .case-gallery.vertical { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .showcase-grid { grid-template-columns: 1fr; }
   .case-stats { gap: 2rem; }
   .case-nav { grid-template-columns: 1fr; .nav-card.next { grid-column: 1; } }
 }

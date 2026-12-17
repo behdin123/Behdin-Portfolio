@@ -59,7 +59,7 @@ import { vReveal } from '@/js/reveal';
 const route = useRoute();
 const router = useRouter();
 
-const filterKeys = ['all', 'video', 'foto', 'design', 'web', 'social', 'uxui'];
+const filterKeys = ['all', 'video', 'motion', 'foto', 'design', 'web', 'social', 'uxui'];
 const activeFilter = ref(filterKeys.includes(route.query.filter) ? route.query.filter : 'all');
 
 watch(

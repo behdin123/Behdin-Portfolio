@@ -162,6 +162,211 @@ export const cases = [
   },
 
   {
+    slug: 'langli-3d-reel',
+    mix: 40,
+    featured: false,
+    categories: ['motion', 'video'],
+    year: '2026',
+    client: 'Langli Gym',
+    clientHeading: { dk: 'Pitch til', en: 'Pitch for', de: 'Pitch für' },
+    image: require('@/assets/Langli/langli-card.webp'),
+    heroVideo: {
+      vertical: true,
+      poster: '/video/langli-roning-reel_poster.webp',
+      sources: [
+        { src: '/video/langli-roning-reel-720.mp4', type: 'video/mp4' },
+      ],
+      caption: {
+        dk: '33 sek. i 9:16. Tænd for lyden: bevægelsen følger voiceoveren.',
+        en: '33 sec in 9:16. Turn the sound on: the movement follows the voiceover.',
+        de: '33 Sek. im Format 9:16. Ton an: Die Bewegung folgt dem Voiceover.',
+      },
+    },
+    tools: ['Three.js', 'React Three Fiber', 'Remotion', 'Claude (AI)', 'ElevenLabs'],
+    role: { dk: 'Idé, motion design og produktion', en: 'Concept, motion design and production', de: 'Idee, Motion Design und Produktion' },
+    kicker: { dk: 'Motion design & 3D', en: 'Motion design & 3D', de: 'Motion Design & 3D' },
+    title: {
+      dk: 'Et træningstip til romaskinen, animeret i 3D med kode',
+      en: 'A rowing machine tip, animated in 3D with code',
+      de: 'Ein Tipp fürs Rudergerät, in 3D mit Code animiert',
+    },
+    tagline: {
+      dk: 'En reel på 33 sekunder til Langli Gym, bygget med Three.js og Remotion i samarbejde med Claude.',
+      en: 'A 33-second reel for Langli Gym, built with Three.js and Remotion in collaboration with Claude.',
+      de: 'Ein 33-Sekunden-Reel für Langli Gym, gebaut mit Three.js und Remotion in Zusammenarbeit mit Claude.',
+    },
+    line: {
+      dk: '3D-reel om roteknik, bygget i kode med Three.js og Remotion.',
+      en: '3D reel on rowing technique, built in code with Three.js and Remotion.',
+      de: '3D-Reel über Rudertechnik, in Code gebaut mit Three.js und Remotion.',
+    },
+    challenge: {
+      dk: 'Langli Gym er et lokalt fitnesscenter, som jeg pitcher til at drive Instagram og Facebook for. Jeg ville vise dem, hvordan et træningstip kan se ud i feedet. Emnet blev romaskinen, hvor mange trækker med armene først. Den rigtige rækkefølge er ben, krop og til sidst arme, og det er svært at forklare med et foto eller en tekst. Det skulle ses som bevægelse.',
+      en: 'Langli Gym is a local gym I am pitching to run Instagram and Facebook for. I wanted to show them what a training tip could look like in the feed. The topic was the rowing machine, where many people pull with their arms first. The right order is legs, body and then arms, which is hard to explain with a photo or a caption. It had to be shown as movement.',
+      de: 'Langli Gym ist ein lokales Fitnessstudio, dem ich anbiete, Instagram und Facebook zu betreuen. Ich wollte zeigen, wie ein Trainingstipp im Feed aussehen kann. Thema war das Rudergerät, an dem viele zuerst mit den Armen ziehen. Die richtige Reihenfolge ist Beine, Oberkörper und zuletzt Arme, und das lässt sich mit einem Foto oder Text schwer erklären. Es musste als Bewegung zu sehen sein.',
+    },
+    process: {
+      dk: [
+        'Scenen er bygget i Three.js med React Three Fiber. Roeren og romaskinen er sat sammen af enkle 3D-former med lys, skygger og materialer, så udtrykket er rent og let at aflæse på en telefon.',
+        'Bevægelsen er regnet ud i kode. En lille model for hofte, knæ, skuldre og albuer styrer hvert tag, så rækkefølgen er ben, krop, arme i trækket og omvendt på vej tilbage. Den muskelgruppe, der arbejder, lyser grønt.',
+        'Remotion samler det til video. Voiceoveren er lavet med ElevenLabs, og animationen følger ordenes tidskoder: roeren skubber fra med benene, når stemmen siger "ben".',
+        'Jeg lavede reelen i tæt dialog med Claude. Jeg satte retningen, vurderede hver version og bad om rettelser til timing, kamera og tekst, mens vi skrev og justerede koden sammen.',
+      ],
+      en: [
+        'The scene is built in Three.js with React Three Fiber. The rower and the machine are made of simple 3D shapes with lighting, shadows and materials, so the look stays clean and easy to read on a phone.',
+        'The movement is calculated in code. A small model of hips, knees, shoulders and elbows drives each stroke, so the order is legs, body, arms on the drive and the reverse on the way back. The muscle group doing the work lights up in green.',
+        'Remotion turns it into video. The voiceover was made with ElevenLabs, and the animation follows the word timings: the rower pushes off with the legs when the voice says "legs".',
+        'I made the reel in close dialogue with Claude. I set the direction, reviewed every version and asked for changes to timing, camera and text, while we wrote and adjusted the code together.',
+      ],
+      de: [
+        'Die Szene ist in Three.js mit React Three Fiber gebaut. Ruderer und Gerät bestehen aus einfachen 3D-Formen mit Licht, Schatten und Materialien, damit der Look klar und auf dem Handy gut lesbar bleibt.',
+        'Die Bewegung wird im Code berechnet. Ein kleines Modell für Hüfte, Knie, Schultern und Ellbogen steuert jeden Zug: Beine, Oberkörper, Arme im Zug und umgekehrt auf dem Rückweg. Die arbeitende Muskelgruppe leuchtet grün.',
+        'Remotion macht daraus ein Video. Das Voiceover entstand mit ElevenLabs, und die Animation folgt den Wortzeiten: Der Ruderer drückt mit den Beinen ab, wenn die Stimme "Beine" sagt.',
+        'Ich habe das Reel im engen Dialog mit Claude gemacht. Ich gab die Richtung vor, prüfte jede Version und bat um Änderungen an Timing, Kamera und Text, während wir den Code gemeinsam schrieben und anpassten.',
+      ],
+    },
+    gallery: [
+      require('@/assets/Langli/still-1.webp'),
+      require('@/assets/Langli/still-21.webp'),
+      require('@/assets/Langli/still-28.webp'),
+    ],
+    galleryVertical: true,
+    logos: {
+      title: { dk: 'Teknologi bag reelen', en: 'Technology behind the reel', de: 'Technologie hinter dem Reel' },
+      variant: 'programs',
+      items: [
+        { src: require('@/assets/Logo/case/threejs.svg'), label: 'Three.js' },
+        { src: require('@/assets/Logo/case/claude.svg'), label: 'Claude' },
+        { src: require('@/assets/Logo/case/elevenlabs.svg'), label: 'ElevenLabs' },
+      ],
+    },
+    showcase: {
+      title: { dk: 'Det viser reelen', en: 'What the reel shows', de: 'Was das Reel zeigt' },
+      items: [
+        {
+          title: { dk: '3D i kode', en: '3D in code', de: '3D im Code' },
+          text: {
+            dk: 'Scene, lys, kamera og materialer bygget i Three.js uden et færdigt 3D-program.',
+            en: 'Scene, lighting, camera and materials built in Three.js without an off-the-shelf 3D package.',
+            de: 'Szene, Licht, Kamera und Materialien in Three.js gebaut, ohne fertiges 3D-Programm.',
+          },
+        },
+        {
+          title: { dk: 'Bevægelse med logik', en: 'Movement with logic', de: 'Bewegung mit Logik' },
+          text: {
+            dk: 'Animationen følger roteknikkens faser, så den er korrekt og kan genbruges.',
+            en: 'The animation follows the phases of the rowing stroke, so it is correct and reusable.',
+            de: 'Die Animation folgt den Phasen des Ruderzugs, ist korrekt und wiederverwendbar.',
+          },
+        },
+        {
+          title: { dk: 'Lyd og billede i sync', en: 'Sound and picture in sync', de: 'Ton und Bild synchron' },
+          text: {
+            dk: 'Bevægelse, undertekster og overskrifter er låst til voiceoverens ord i Remotion.',
+            en: 'Movement, subtitles and headings are locked to the voiceover’s words in Remotion.',
+            de: 'Bewegung, Untertitel und Überschriften sind in Remotion an die Wörter des Voiceovers gekoppelt.',
+          },
+        },
+        {
+          title: { dk: 'AI i produktionen', en: 'AI in production', de: 'KI in der Produktion' },
+          text: {
+            dk: 'Claude som makker i koden, med mig som den, der styrer idé, kvalitet og timing.',
+            en: 'Claude as a partner in the code, with me steering concept, quality and timing.',
+            de: 'Claude als Partner im Code, während ich Idee, Qualität und Timing steuere.',
+          },
+        },
+      ],
+    },
+    result: {
+      dk: 'En færdig reel på 33 sekunder, der først viser den typiske fejl og derefter den rigtige teknik trin for trin. Den viser, at jeg kan tage et træningstip fra idé til færdig motion-video i 3D og bruge AI som et reelt værktøj undervejs. Opsætningen kan bruges igen til nye øvelser og nye stemmer.',
+      en: 'A finished 33-second reel that first shows the common mistake and then the correct technique step by step. It shows that I can take a training tip from idea to finished 3D motion video and use AI as a real tool along the way. The setup can be reused for new exercises and new voices.',
+      de: 'Ein fertiges 33-Sekunden-Reel, das zuerst den typischen Fehler und dann die richtige Technik Schritt für Schritt zeigt. Es zeigt, dass ich einen Trainingstipp von der Idee bis zum fertigen 3D-Motion-Video bringen und KI dabei als echtes Werkzeug einsetzen kann. Das Setup lässt sich für neue Übungen und Stimmen wiederverwenden.',
+    },
+  },
+
+  {
+    slug: 'aarstidstrae-threejs',
+    mix: 70,
+    featured: false,
+    categories: ['motion', 'web'],
+    year: '2026',
+    client: { dk: 'Eget projekt', en: 'Personal project', de: 'Eigenes Projekt' },
+    clientHeading: { dk: 'Type', en: 'Type', de: 'Typ' },
+    image: require('@/assets/Seasons/october.webp'),
+    liveDemo: {
+      src: '/demos/seasons-tree/index.html',
+      label: { dk: 'Interaktivt 3D-træ i Three.js', en: 'Interactive 3D tree in Three.js', de: 'Interaktiver 3D-Baum in Three.js' },
+      hint: {
+        dk: 'Live demo: træk for at dreje kameraet, og brug tidslinjen nederst til at skifte måned.',
+        en: 'Live demo: drag to orbit the camera and use the timeline at the bottom to change month.',
+        de: 'Live-Demo: Ziehen dreht die Kamera, die Zeitleiste unten wechselt den Monat.',
+      },
+    },
+    tools: ['Three.js', 'GLSL-shaders', 'JavaScript', 'Claude (AI)'],
+    role: { dk: 'Idé, 3D og udvikling', en: 'Concept, 3D and development', de: 'Idee, 3D und Entwicklung' },
+    kicker: { dk: 'Interaktiv 3D & web-animation', en: 'Interactive 3D & web animation', de: 'Interaktives 3D & Web-Animation' },
+    title: {
+      dk: 'Et træ der lever et helt år i browseren',
+      en: 'A tree that lives through a whole year in the browser',
+      de: 'Ein Baum, der ein ganzes Jahr im Browser durchlebt',
+    },
+    tagline: {
+      dk: 'Interaktiv 3D-scene i Three.js med egne shaders, bygget i samarbejde med Claude.',
+      en: 'Interactive 3D scene in Three.js with custom shaders, built in collaboration with Claude.',
+      de: 'Interaktive 3D-Szene in Three.js mit eigenen Shadern, gebaut in Zusammenarbeit mit Claude.',
+    },
+    line: {
+      dk: 'Interaktivt 3D-træ, der skifter med årstiderne. Kører live i browseren.',
+      en: 'Interactive 3D tree that changes with the seasons. Runs live in the browser.',
+      de: 'Interaktiver 3D-Baum, der sich mit den Jahreszeiten verändert. Läuft live im Browser.',
+    },
+    challenge: {
+      dk: 'Jeg ville undersøge, hvor langt man kan komme med 3D direkte i browseren: en hel scene, der skifter fra forårsblomster til sne, uden at siden skal indlæse nye modeller for hver årstid. Den skulle være nem at betjene og køre flydende på en almindelig computer.',
+      en: 'I wanted to see how far 3D can go directly in the browser: a whole scene that moves from spring blossom to snow without loading new models for each season. It had to be easy to use and run smoothly on an ordinary computer.',
+      de: 'Ich wollte herausfinden, wie weit 3D direkt im Browser gehen kann: eine ganze Szene, die von Frühlingsblüten bis Schnee wechselt, ohne für jede Jahreszeit neue Modelle zu laden. Sie sollte einfach zu bedienen sein und auf einem normalen Computer flüssig laufen.',
+    },
+    process: {
+      dk: [
+        'Hele årets udseende er beskrevet som tolv måneder med farver, lys, tåge, sne og blade. Når man skifter måned, ændres kun værdierne til shaderne, så scenen glider fra den ene årstid til den næste uden at blive bygget om.',
+        'Blade, blomster, græs og planter er tegnet med instancing, og vækst, farveskift og blade, der blafrer i vinden, styres i shaderne. Sneen lægger sig på grene og jord via de samme shaders, og faldende blade, kronblade og snefnug er partikelsystemer.',
+        'Ovenpå ligger lys, skygger, en himmel-shader og en let glød (bloom). Man kan dreje kameraet, trække i tidslinjen eller starte en time-lapse af hele året.',
+        'Jeg byggede træet i tæt dialog med Claude. Jeg satte retningen for stemning og farver, vurderede hver version og bad om rettelser, mens vi skrev og justerede koden sammen.',
+      ],
+      en: [
+        'The look of the whole year is described as twelve months of colour, light, fog, snow and leaves. Changing month only updates the values sent to the shaders, so the scene glides from one season to the next without being rebuilt.',
+        'Leaves, blossom, grass and plants are drawn with instancing, and growth, colour change and leaves fluttering in the wind are handled in the shaders. Snow settles on branches and ground through the same shaders, and falling leaves, petals and snowflakes are particle systems.',
+        'On top sit lighting, shadows, a sky shader and a soft glow (bloom). You can orbit the camera, drag the timeline or start a time-lapse of the whole year.',
+        'I built the tree in close dialogue with Claude. I set the direction for mood and colour, reviewed every version and asked for changes, while we wrote and adjusted the code together.',
+      ],
+      de: [
+        'Das Aussehen des ganzen Jahres ist als zwölf Monate mit Farben, Licht, Nebel, Schnee und Blättern beschrieben. Beim Monatswechsel ändern sich nur die Werte für die Shader, sodass die Szene ohne Neuaufbau von einer Jahreszeit zur nächsten gleitet.',
+        'Blätter, Blüten, Gras und Pflanzen werden mit Instancing gezeichnet; Wachstum, Farbwechsel und Blätter im Wind steuern die Shader. Schnee legt sich über dieselben Shader auf Äste und Boden, und fallende Blätter, Blütenblätter und Schneeflocken sind Partikelsysteme.',
+        'Darüber liegen Licht, Schatten, ein Himmels-Shader und ein leichtes Leuchten (Bloom). Man kann die Kamera drehen, an der Zeitleiste ziehen oder einen Zeitraffer des ganzen Jahres starten.',
+        'Ich habe den Baum im engen Dialog mit Claude gebaut. Ich gab die Richtung für Stimmung und Farben vor, prüfte jede Version und bat um Änderungen, während wir den Code gemeinsam schrieben und anpassten.',
+      ],
+    },
+    gallery: [
+      require('@/assets/Seasons/april.webp'),
+      require('@/assets/Seasons/july.webp'),
+      require('@/assets/Seasons/october.webp'),
+      require('@/assets/Seasons/january.webp'),
+    ],
+    logos: {
+      title: { dk: 'Teknologi bag træet', en: 'Technology behind the tree', de: 'Technologie hinter dem Baum' },
+      variant: 'programs',
+      items: [
+        { src: require('@/assets/Logo/case/threejs.svg'), label: 'Three.js' },
+        { src: require('@/assets/Logo/case/claude.svg'), label: 'Claude' },
+      ],
+    },
+    result: {
+      dk: 'En interaktiv demo, der kører live her på siden og viser et helt år på få sekunder. Projektet viser, at jeg kan arbejde med 3D, shaders og animation i browseren og bruge AI som et reelt værktøj i udviklingen.',
+      en: 'An interactive demo that runs live on this page and shows a whole year in a few seconds. It shows that I can work with 3D, shaders and animation in the browser and use AI as a real tool in development.',
+      de: 'Eine interaktive Demo, die live auf dieser Seite läuft und ein ganzes Jahr in wenigen Sekunden zeigt. Sie zeigt, dass ich mit 3D, Shadern und Animation im Browser arbeiten und KI als echtes Werkzeug in der Entwicklung einsetzen kann.',
+    },
+  },
+
+  {
     slug: 'viking-elearning',
     mix: 18,
     featured: false,
@@ -379,7 +584,7 @@ export const cases = [
     client: 'DK Skønhedsklinik',
     image: require('@/assets/web_background11.webp'),
     imagePosition: 'center top',
-    tools: ['UX/UI-design', 'WordPress', 'SEO'],
+    tools: ['UX/UI-design', 'Vue 3', 'SVG', 'SEO'],
     role: { dk: 'Webdesigner & udvikler', en: 'Web designer & developer', de: 'Webdesigner & Entwickler' },
     kicker: { dk: 'Webdesign & udvikling', en: 'Web design & development', de: 'Webdesign & Entwicklung' },
     title: {
@@ -430,6 +635,73 @@ export const cases = [
         de: 'Die Website der Klinik in der mobilen Ansicht – mit der kostenlosen Online-Voruntersuchung.',
       },
     },
+    resultCta: {
+      label: { dk: 'Prøv det interaktive ansigtskort fra sitet', en: 'Try the interactive face map from the site', de: 'Die interaktive Gesichtskarte ausprobieren' },
+      to: '/projekter/ansigtskort-svg',
+    },
+  },
+
+  {
+    slug: 'ansigtskort-svg',
+    mix: 62,
+    featured: false,
+    categories: ['web', 'uxui'],
+    year: '2026',
+    client: 'DK Skønhedsklinik',
+    heroDemo: 'facemap',
+    image: require('@/assets/demos/ansigtskort-card.webp'),
+    tools: ['Vue 3', 'SVG', 'CSS-overgange', 'WCAG'],
+    role: { dk: 'Design og frontend-udvikling', en: 'Design and front-end development', de: 'Design und Frontend-Entwicklung' },
+    kicker: { dk: 'Web-animation & UX', en: 'Web animation & UX', de: 'Web-Animation & UX' },
+    title: {
+      dk: 'Interaktivt kort over ansigtet i SVG',
+      en: 'Interactive face map in SVG',
+      de: 'Interaktive Gesichtskarte in SVG',
+    },
+    tagline: {
+      dk: 'Et SVG-lag over et foto viser syv behandlingsområder på dsklinik.dk. Prøv det her på siden.',
+      en: 'An SVG layer over a photo shows seven treatment areas on dsklinik.dk. Try it right here.',
+      de: 'Eine SVG-Ebene über einem Foto zeigt sieben Behandlungsbereiche auf dsklinik.dk. Hier ausprobieren.',
+    },
+    line: {
+      dk: 'SVG og CSS-overgange, der gør syv behandlingsområder lette at finde.',
+      en: 'SVG and CSS transitions that make seven treatment areas easy to find.',
+      de: 'SVG und CSS-Übergänge, die sieben Behandlungsbereiche leicht auffindbar machen.',
+    },
+    challenge: {
+      dk: 'Botox-siden på dsklinik.dk forklarer syv områder i ansigtet, og hvert område har sit eget afsnit. Med tekst alene er det svært at se, hvor fx bunny lines eller hagegruben sidder. De besøgende skulle kunne se området på et rigtigt ansigt og hoppe direkte til den tekst, der handler om det.',
+      en: 'The botox page on dsklinik.dk explains seven areas of the face, each with its own section. With text alone it is hard to see where, say, bunny lines or chin dimpling are. Visitors needed to see the area on a real face and jump straight to the text about it.',
+      de: 'Die Botox-Seite auf dsklinik.dk erklärt sieben Bereiche des Gesichts, jeder mit eigenem Abschnitt. Mit Text allein ist schwer zu erkennen, wo etwa Bunny Lines oder das Kinn sitzen. Besucher sollten den Bereich an einem echten Gesicht sehen und direkt zum passenden Text springen können.',
+    },
+    process: {
+      dk: [
+        'Fotoet er urørt. Ovenpå ligger et SVG-lag med samme mål som billedet, så streger, numre og zoner sidder præcist på alle skærmstørrelser.',
+        'Når man vælger et område, lægger en maske et mørkt lag over resten af ansigtet, og området lyser op med en blød kant. De andre numre træder lidt tilbage, og det valgte nummer bliver større. Alle overgange er CSS, og de slås fra for brugere, der har valgt reduceret bevægelse.',
+        'Komponenten er bygget i Vue 3 og får sine områder som data, så det samme kort bruges på både botox- og fillersiden. Teksten står som almindelig HTML ved siden af, og kortet har titel og beskrivelse til skærmlæsere og søgemaskiner.',
+      ],
+      en: [
+        'The photo is untouched. On top sits an SVG layer with the same dimensions as the image, so lines, numbers and zones stay in place on every screen size.',
+        'Choosing an area puts a dark mask over the rest of the face while the area lights up with a soft edge. The other numbers step back and the chosen number grows. All transitions are CSS, and they are switched off for users who prefer reduced motion.',
+        'The component is built in Vue 3 and receives its areas as data, so the same map is used on both the botox and the filler page. The text sits beside it as plain HTML, and the map has a title and description for screen readers and search engines.',
+      ],
+      de: [
+        'Das Foto bleibt unverändert. Darüber liegt eine SVG-Ebene mit denselben Maßen wie das Bild, sodass Linien, Nummern und Zonen auf jeder Bildschirmgröße passen.',
+        'Wählt man einen Bereich, legt eine Maske eine dunkle Ebene über den Rest des Gesichts, und der Bereich leuchtet mit weichem Rand auf. Die anderen Nummern treten zurück, die gewählte wird größer. Alle Übergänge sind CSS und für Nutzer mit reduzierter Bewegung abgeschaltet.',
+        'Die Komponente ist in Vue 3 gebaut und bekommt ihre Bereiche als Daten, sodass dieselbe Karte auf der Botox- und der Filler-Seite läuft. Der Text steht als normales HTML daneben, und die Karte hat Titel und Beschreibung für Screenreader und Suchmaschinen.',
+      ],
+    },
+    result: {
+      dk: 'Kortet er live på dsklinik.dk, og her på siden kører den samme komponent. Det viser, at jeg kan bygge web-animation i SVG, CSS og Vue, der hjælper brugeren videre, og at jeg tænker tilgængelighed med fra starten.',
+      en: 'The map is live on dsklinik.dk, and the same component runs here. It shows that I can build web animation in SVG, CSS and Vue that helps users find their way, with accessibility in mind from the start.',
+      de: 'Die Karte ist live auf dsklinik.dk, und hier läuft dieselbe Komponente. Sie zeigt, dass ich Web-Animation in SVG, CSS und Vue bauen kann, die Nutzern weiterhilft, und Barrierefreiheit von Anfang an mitdenke.',
+    },
+    resultCta: {
+      label: { dk: 'Se hele website-casen', en: 'See the full website case', de: 'Den ganzen Website-Case ansehen' },
+      to: '/projekter/dk-skonhedsklinik-website',
+    },
+    links: [
+      { label: 'dsklinik.dk/behandlinger/botox', url: 'https://dsklinik.dk/behandlinger/botox/#omraader' },
+    ],
   },
 
   {
@@ -683,6 +955,79 @@ export const cases = [
       pageCount: 60,
       pathBase: '/catalog/page-',
     },
+    resultCta: {
+      label: { dk: 'Se fødselsdagskataloget på 76 sider', en: 'See the 76-page birthday catalogue', de: 'Den 76-seitigen Geburtstagskatalog ansehen' },
+      to: '/projekter/inoplay-fodselsdagskatalog',
+    },
+  },
+
+  {
+    slug: 'inoplay-fodselsdagskatalog',
+    mix: 6,
+    featured: false,
+    categories: ['design'],
+    year: '2026',
+    client: 'InoPlay ApS',
+    image: require('@/assets/InoPlay/Katalog/fodselsdag-banner.webp'),
+    cardImage: require('@/assets/InoPlay/Katalog/fodselsdag-card.webp'),
+    tools: ['InDesign', 'Print & tryk', 'Produktdata'],
+    stats: [
+      { to: 76, label: { dk: 'Sider', en: 'Pages', de: 'Seiten' } },
+      { to: 420, label: { dk: 'Produkter (ca.)', en: 'Products (approx.)', de: 'Produkte (ca.)' } },
+    ],
+    role: { dk: 'Eneste grafiker, InoPlay', en: 'Sole designer, InoPlay', de: 'Einziger Grafiker, InoPlay' },
+    kicker: { dk: 'Katalog & print', en: 'Catalogue & print', de: 'Katalog & Print' },
+    title: {
+      dk: 'Fødselsdagskatalog på 76 sider med ca. 420 produkter',
+      en: 'A 76-page birthday catalogue with about 420 products',
+      de: 'Ein Geburtstagskatalog mit 76 Seiten und rund 420 Produkten',
+    },
+    tagline: {
+      dk: 'Kampagnekatalog til InoPlays 11-års fødselsdag, designet i InDesign fra layout til trykklar fil.',
+      en: 'Campaign catalogue for InoPlay’s 11th birthday, designed in InDesign from layout to print-ready file.',
+      de: 'Kampagnenkatalog zum 11. Geburtstag von InoPlay, in InDesign vom Layout bis zur druckfertigen Datei gestaltet.',
+    },
+    line: {
+      dk: '76 sider og ca. 420 produkter i ét kampagnekatalog, sat op af mig som eneste grafiker.',
+      en: '76 pages and about 420 products in one campaign catalogue, designed by me as the sole designer.',
+      de: '76 Seiten und rund 420 Produkte in einem Kampagnenkatalog, gestaltet von mir als einzigem Grafiker.',
+    },
+    challenge: {
+      dk: 'InoPlay fyldte 11 år og fejrede det med fødselsdagstilbud i august, september og oktober. Kataloget skulle samle legepladser, møbler, læringsmiljøer og spil til skoler, institutioner, idrætsforeninger og campingpladser. Med ca. 420 produkter på 76 sider skulle det både føles som en fest og være let at finde rundt i.',
+      en: 'InoPlay turned 11 and celebrated with birthday offers in August, September and October. The catalogue had to gather playgrounds, furniture, learning environments and games for schools, institutions, sports clubs and campsites. With about 420 products on 76 pages it had to feel like a party and still be easy to navigate.',
+      de: 'InoPlay wurde 11 Jahre alt und feierte mit Geburtstagsangeboten im August, September und Oktober. Der Katalog sollte Spielplätze, Möbel, Lernumgebungen und Spiele für Schulen, Einrichtungen, Sportvereine und Campingplätze bündeln. Mit rund 420 Produkten auf 76 Seiten sollte er nach Fest aussehen und trotzdem übersichtlich sein.',
+    },
+    process: {
+      dk: [
+        'Jeg designede kataloget i InDesign som eneste grafiker, fra de første layouts til den trykklare fil.',
+        'Fødselsdagen fik sit eget udtryk med flag, kraftige overskrifter og tydelige prisskilte, så tilbuddene er lette at få øje på. Produktbilleder, tekst og priser er sat op efter samme system på alle sider.',
+        'Siderne er delt op i temaer som møbler, legepladser og spil, så en indkøber hurtigt kan finde det, der passer til netop deres sted.',
+      ],
+      en: [
+        'I designed the catalogue in InDesign as the sole designer, from the first layouts to the print-ready file.',
+        'The birthday got its own look with flags, bold headlines and clear price tags, so the offers are easy to spot. Product images, text and prices follow the same system on every page.',
+        'The pages are grouped into themes such as furniture, playgrounds and games, so a buyer can quickly find what suits their place.',
+      ],
+      de: [
+        'Ich habe den Katalog in InDesign als einziger Grafiker gestaltet, von den ersten Layouts bis zur druckfertigen Datei.',
+        'Der Geburtstag bekam einen eigenen Look mit Flaggen, kräftigen Überschriften und klaren Preisschildern, damit die Angebote sofort auffallen. Produktbilder, Text und Preise folgen auf allen Seiten demselben System.',
+        'Die Seiten sind nach Themen wie Möbel, Spielplätze und Spiele gegliedert, damit Einkäufer schnell finden, was zu ihrem Ort passt.',
+      ],
+    },
+    result: {
+      dk: 'Et trykklart kampagnekatalog på 76 sider med ca. 420 produkter. Sammen med sommerkataloget på 60+ sider viser det, at jeg kan holde styr på store mængder produktdata og stadig give hvert katalog sit eget udtryk.',
+      en: 'A print-ready campaign catalogue of 76 pages with about 420 products. Together with the 60+ page summer catalogue it shows that I can handle large amounts of product data and still give each catalogue its own look.',
+      de: 'Ein druckfertiger Kampagnenkatalog mit 76 Seiten und rund 420 Produkten. Zusammen mit dem Sommerkatalog mit 60+ Seiten zeigt er, dass ich große Mengen Produktdaten im Griff habe und jedem Katalog trotzdem einen eigenen Look gebe.',
+    },
+    resultCta: {
+      label: { dk: 'Se sommerkataloget på 60+ sider', en: 'See the 60+ page summer catalogue', de: 'Den Sommerkatalog mit 60+ Seiten ansehen' },
+      to: '/projekter/inoplay-katalog-print',
+    },
+    catalog: {
+      title: { dk: 'Bladr i kataloget', en: 'Flip through the catalogue', de: 'Im Katalog blättern' },
+      pageCount: 76,
+      pathBase: '/catalog-fodselsdag/page-',
+    },
   },
 
   {
@@ -758,6 +1103,7 @@ export const cases = [
 export const categoryLabels = {
   all: { dk: 'Alle', en: 'All', de: 'Alle' },
   video: { dk: 'Video', en: 'Video', de: 'Video' },
+  motion: { dk: 'Motion & 3D', en: 'Motion & 3D', de: 'Motion & 3D' },
   foto: { dk: 'Foto', en: 'Photo', de: 'Foto' },
   design: { dk: 'Design', en: 'Design', de: 'Design' },
   web: { dk: 'Web', en: 'Web', de: 'Web' },
